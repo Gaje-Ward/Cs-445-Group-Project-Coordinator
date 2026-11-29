@@ -18,6 +18,9 @@ import { ideas } from "@/lib/ideas";
 import { ideaPageSchema } from "@/lib/idea-validation";
 import { ProjectIdeas } from "@/components/project-ideas";
 import { ProjectViews } from "@/components/project-views";
+import { checkIns } from "@/lib/check-ins";
+import { checkInPageSchema } from "@/lib/check-in-validation";
+import { ProjectCheckIns } from "@/components/project-check-ins";
 export const dynamic = "force-dynamic";
 export default async function ProjectPage({
   params,
@@ -38,6 +41,12 @@ export default async function ProjectPage({
     typeof query.ideasPage === "string" ? query.ideasPage : 1,
   );
   const requestedIdeaPage = parsedIdeaPage.success ? parsedIdeaPage.data : 1;
+  const parsedCheckInPage = checkInPageSchema.safeParse(
+    typeof query.checkInsPage === "string" ? query.checkInsPage : 1,
+  );
+  const requestedCheckInPage = parsedCheckInPage.success
+    ? parsedCheckInPage.data
+    : 1;
   const formatCommentTime = new Intl.DateTimeFormat("en-US", {
     timeZone: calendar.timeZone,
     dateStyle: "medium",
@@ -49,6 +58,7 @@ export default async function ProjectPage({
   let projectFiles;
   let discussion;
   let proposals;
+  let reports;
   try {
     project = await projects.get(user.id, id);
     team = await members.list(user.id, id);
@@ -56,6 +66,7 @@ export default async function ProjectPage({
     projectFiles = await files.list(user.id, id);
     discussion = await comments.list(user.id, id, requestedCommentPage);
     proposals = await ideas.list(user.id, id, requestedIdeaPage);
+    reports = await checkIns.list(user.id, id, requestedCheckInPage);
   } catch (error) {
     if (error instanceof ProjectNotFoundError) notFound();
     throw error;
@@ -98,7 +109,38 @@ export default async function ProjectPage({
             )}
           </div>
           <ProjectViews
-            initialView={query.ideasPage !== undefined ? "ideas" : "overview"}
+            initialView={
+              query.checkInsPage !== undefined
+                ? "check-ins"
+                : query.ideasPage !== undefined
+                  ? "ideas"
+                  : "overview"
+            }
+            checkIns={
+              <ProjectCheckIns
+                key={reports.weekStart}
+                projectId={id}
+                discussionPage={discussion.page}
+                ideasPage={proposals.page}
+                data={{
+                  ...reports,
+                  own: reports.own
+                    ? {
+                        ...reports.own,
+                        updatedAt: reports.own.updatedAt.toISOString(),
+                        updatedLabel: formatCommentTime.format(
+                          reports.own.updatedAt,
+                        ),
+                      }
+                    : null,
+                  items: reports.items.map((entry) => ({
+                    ...entry,
+                    updatedAt: entry.updatedAt.toISOString(),
+                    updatedLabel: formatCommentTime.format(entry.updatedAt),
+                  })),
+                }}
+              />
+            }
             overview={
               <>
                 <ProjectTasks

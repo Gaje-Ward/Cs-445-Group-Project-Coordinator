@@ -1,18 +1,22 @@
 "use client";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
-type View = "overview" | "ideas";
-const views: View[] = ["overview", "ideas"];
+type View = "overview" | "ideas" | "check-ins";
 
 export function ProjectViews({
   overview,
   ideas,
+  checkIns,
   initialView = "overview",
 }: {
   overview: ReactNode;
   ideas: ReactNode;
+  checkIns?: ReactNode;
   initialView?: View;
 }) {
+  const views: View[] = checkIns
+    ? ["overview", "ideas", "check-ins"]
+    : ["overview", "ideas"];
   const [active, setActive] = useState<View>(initialView);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -32,7 +36,7 @@ export function ProjectViews({
       <div
         role="tablist"
         aria-label="Project views"
-        className="flex gap-2 rounded-xl border border-slate-200 bg-white p-2"
+        className="flex flex-wrap gap-2 rounded-xl border border-slate-200 bg-white p-2"
       >
         {views.map((view, index) => (
           <button
@@ -55,7 +59,11 @@ export function ProjectViews({
                 : "text-slate-600 hover:bg-slate-100")
             }
           >
-            {view === "overview" ? "Overview" : "Ideas"}
+            {view === "overview"
+              ? "Overview"
+              : view === "ideas"
+                ? "Ideas"
+                : "Check-ins"}
           </button>
         ))}
       </div>
@@ -78,6 +86,17 @@ export function ProjectViews({
       >
         {ideas}
       </div>
+      {checkIns && (
+        <div
+          role="tabpanel"
+          id="project-panel-check-ins"
+          aria-labelledby="project-tab-check-ins"
+          hidden={active !== "check-ins"}
+          tabIndex={0}
+        >
+          {checkIns}
+        </div>
+      )}
     </div>
   );
 }
