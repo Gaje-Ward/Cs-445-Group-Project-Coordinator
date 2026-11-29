@@ -8,6 +8,7 @@ import { TaskNotFoundError, TaskAssignmentError } from "./task-service";
 import { FileError } from "./file-validation";
 import { CommentNotFoundError, CommentConflictError } from "./comment-service";
 import { IdeaNotFoundError } from "./idea-service";
+import { CheckInConflictError } from "./check-in-service";
 
 export const projectReply = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -28,6 +29,8 @@ export async function projectRequest(
       return projectReply({ error: "Please log in." }, 401);
     return await action(session.user.id);
   } catch (error) {
+    if (error instanceof CheckInConflictError)
+      return projectReply({ error: error.message }, 409);
     if (error instanceof IdeaNotFoundError)
       return projectReply({ error: error.message }, 404);
     if (error instanceof CommentNotFoundError)

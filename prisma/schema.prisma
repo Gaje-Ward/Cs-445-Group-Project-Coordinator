@@ -21,6 +21,7 @@ model User {
   uploads        ProjectFile[]
   comments       Comment[]
   ideas          Idea[]
+  checkIns       CheckIn[]
 }
 
 enum ProjectRole {
@@ -40,6 +41,7 @@ model Project {
   files       ProjectFile[]
   comments    Comment[]
   ideas       Idea[]
+  checkIns    CheckIn[]
 }
 
 model ProjectMember {
@@ -161,4 +163,23 @@ model IdeaVote {
 
   @@id([ideaId, userId])
   @@index([projectId, userId])
+}
+
+model CheckIn {
+  id        String   @id @default(cuid())
+  projectId String
+  authorId  String?
+  weekStart DateTime @db.Date
+  progress  String   @db.VarChar(2000)
+  blockers  String   @db.VarChar(2000)
+  help      String   @db.VarChar(2000)
+  version   Int      @default(0)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@unique([projectId, authorId, weekStart])
+  @@index([projectId, weekStart, createdAt, id])
+  @@index([authorId])
 }
