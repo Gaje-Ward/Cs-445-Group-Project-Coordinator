@@ -2,7 +2,7 @@
 
 ## Scope and users
 
-Group Project Coordinator is for students working on group assignments. The current implementation covers account registration, authentication, MVP-01 project creation/viewing/editing, MVP-02 teammate management, MVP-03 tasks, MVP-04 progress summaries, MVP-05 project files, MVP-06 project discussion, and MVP-07 ideas and voting. Other backlog features remain planned.
+Group Project Coordinator is for students working on group assignments. The current implementation covers account registration, authentication, MVP-01 project creation/viewing/editing, MVP-02 teammate management, MVP-03 tasks, MVP-04 progress summaries, MVP-05 project files, MVP-06 project discussion, MVP-07 ideas and voting, and MVP-08 weekly check-ins. Advanced backlog features remain planned.
 
 ## Current functional requirements
 
@@ -110,6 +110,14 @@ Current members can submit project ideas with a title of 2–120 characters and 
 Each member may cast or remove one vote per idea. Stored votes are unique, and retrying a request does not add another vote. Requests require active project membership, including for administrators. Votes are removed when membership is removed; disabling an account preserves its existing votes. Deleted accounts' proposals remain as shared work under “Former user.” Project deletion removes ideas and votes.
 
 Automated checks passed; local visual and keyboard review remain pending. See [Sprint 7](SPRINT_7.md).
+
+## Weekly check-in requirements — MVP-08
+
+Each member may save one check-in per project per week, with required progress and optional blockers/help fields. Each plain-text field allows up to 2,000 characters. Weeks start Monday in APP_TIME_ZONE. The server determines the current week and rejects past/future edits or stale drafts from another week.
+
+Members can update only their own current-week report. Database uniqueness prevents duplicate submissions, and version checks reject conflicting edits. Current active membership is required for all requests, including administrators. History is paginated at 25 entries, while the caller's current entry remains available separately in the form.
+
+Reports survive membership removal and account deletion, with deleted authors displayed as “Former user.” Project deletion removes check-in content. Automated checks passed; local visual and keyboard review remain pending. See [Sprint 8](SPRINT_8.md).
 
 ## MVP status
 

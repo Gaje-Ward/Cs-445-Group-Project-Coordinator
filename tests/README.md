@@ -12,6 +12,12 @@ Unit/UI tests cover text validation, literal HTML display, failed drafts, explic
 
 HTTP checks use independent signed-in sessions to submit proposals, retry concurrent votes, remove votes, render counts and escaped text, and reject unsafe or unauthorized requests. The fixtures live only in the guarded test database. Local visual and keyboard review remain separate checks.
 
+## Weekly check-in coverage
+
+Validation tests cover Monday weeks, year boundaries, the configured time zone, daylight-saving changes, plain-text limits, and strict input. Component tests verify draft retention, returned save versions, conflict feedback, literal HTML display, history links, and keyboard navigation to the Check-ins tab.
+
+PostgreSQL tests exercise unique weekly submissions, concurrent saves, stale versions, past/future weeks, current membership, disabled accounts, independent current-entry loading, former authors, and project deletion. Production-server HTTP checks use real sessions to save/update reports and reject unsafe requests, conflicting versions, and revoked access. Development records are not used by these tests. Local visual and keyboard review remain separate checks.
+
 ## Administrator coverage
 
 Account-management tests cover confirmation forms, password hashing, disabled logins, current session-version checks, and old cookies after reactivation. Database tests verify access-change serialization and permanent deletion with shared work preserved. Concurrent project creation cannot leave an unreviewed ownerless project. Deleting an owner during an upload prevents the unfinished file from becoming available. HTTP checks use an independent cookie jar to verify real login, disable/reactivate, reset, and delete behavior.

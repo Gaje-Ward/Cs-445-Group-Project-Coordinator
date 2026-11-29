@@ -4,6 +4,20 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ProjectViews } from "@/components/project-views";
 afterEach(cleanup);
+it("includes check-ins as a keyboard-accessible view when provided", async () => {
+  render(
+    <ProjectViews
+      overview={<p>Overview content</p>}
+      ideas={<p>Ideas content</p>}
+      checkIns={<p>Weekly reports</p>}
+    />,
+  );
+  const user = userEvent.setup();
+  screen.getByRole("tab", { name: "Overview" }).focus();
+  await user.keyboard("{End}");
+  expect(screen.getByRole("tab", { name: "Check-ins" })).toHaveFocus();
+  expect(screen.getByRole("tabpanel", { name: "Check-ins" })).toBeVisible();
+});
 it("switches views without losing a draft in the other panel", async () => {
   render(
     <ProjectViews

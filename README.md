@@ -40,6 +40,8 @@ Sprint 6 adds Discussion to project pages. Members can post comments and edit th
 
 Sprint 7 adds Ideas to project pages. Members can submit proposals, vote once on each idea, and remove their votes. Authors and project owners can delete an idea after confirmation. Posted proposals cannot be edited. Apply migrations with npm.cmd run db:deploy before opening project pages. See [the Sprint 7 notes](docs/SPRINT_7.md) for voting rules and verification.
 
+Sprint 8 adds a Check-ins tab beside Overview and Ideas. Each member can submit progress, blockers, and help requests once per week, then update their own entry until the week ends. Earlier entries stay visible in the team's history. Weeks run Monday–Sunday in APP_TIME_ZONE. Apply migrations with npm.cmd run db:deploy before opening project pages. See [the Sprint 8 notes](docs/SPRINT_8.md) for editing rules and verification.
+
 ## Technology stack
 
 Versions recorded during the initial setup on October 8, 2026:

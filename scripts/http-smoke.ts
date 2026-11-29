@@ -11,6 +11,7 @@ import { testDatabaseUrl } from "./test-database";
 import { adminHttpChecks } from "./admin-http-checks";
 import { commentHttpChecks } from "./comment-http-checks";
 import { ideaHttpChecks } from "./idea-http-checks";
+import { checkInHttpChecks } from "./check-in-http-checks";
 import {
   anonymousProjectChecks,
   projectHttpChecks,
@@ -229,6 +230,7 @@ async function main() {
     });
     await commentHttpChecks(db, base);
     await ideaHttpChecks(db, base);
+    await checkInHttpChecks(db, base, request, identity.id);
     const csrfToken = await csrf();
     const signedOut = await request("/api/auth/signout", {
       method: "POST",

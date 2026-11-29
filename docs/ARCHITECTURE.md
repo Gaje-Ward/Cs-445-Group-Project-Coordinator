@@ -120,6 +120,14 @@ The ideas service follows the user-before-project lock order and holds current m
 
 GET and POST /api/projects/[id]/ideas list and create proposals. DELETE /api/projects/[id]/ideas/[ideaId] removes an authorized proposal. PUT /api/projects/[id]/ideas/[ideaId]/vote accepts a boolean voted field. Mutations reuse existing JSON origin and size checks. ProjectIdeas renders escaped text and retains failed drafts; pagination preserves the Discussion selection. See [Sprint 7](SPRINT_7.md).
 
+## Weekly check-ins
+
+CheckIn belongs to a project and optionally to its author. A unique projectId/authorId/weekStart key enforces one submission per member per week. The database requires a Monday calendar date and non-negative version. Account deletion sets the author to null while preserving shared history; project deletion cascades the reports.
+
+The check-in service calculates the local Monday using getProjectCalendar and calendar-date arithmetic. It checks the current week inside the save transaction after taking user/project/membership locks in the established order. Creation rejects a duplicate; updates require the caller's author identity, current week, and reviewed version in the write predicate. A stale version or week returns HTTP 409.
+
+GET /api/projects/[id]/check-ins returns paginated history and the caller's current entry separately. PUT accepts progress/blockers/help, the reviewed week, and a nullable version for first submission. Origin and JSON-size checks are shared with other project mutations. Safe selects exclude account emails and password hashes. The Check-ins panel keeps drafts mounted across tab changes and renders report text without HTML interpretation. See [Sprint 8](SPRINT_8.md).
+
 ## Site administration
 
 User.isAdmin defaults to false and is independent of project roles. A trusted local provisioning command grants or revokes it; public registration cannot set it. Admin permissions are read from the database for each request, rather than stored as authorization claims in the JWT. The admin API wrapper and services both verify the session user's current flag. The dashboard conditionally links to /admin after the same lookup.
