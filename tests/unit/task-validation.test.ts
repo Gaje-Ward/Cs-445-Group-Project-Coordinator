@@ -32,10 +32,18 @@ it("checks real calendar dates and text boundaries", () => {
     { title: "Ok", description: "x".repeat(4001) },
     { title: "Ok", dueDate: "2026-02-29" },
     { title: "Ok", dueDate: "0000-01-01" },
-    { title: "Ok", status: "BLOCKED" },
+    { title: "Ok", status: "UNKNOWN" },
     { title: "Ok", assigneeId: "x".repeat(129) },
   ])
     expect(taskSchema.safeParse(input).success).toBe(false);
+});
+it("accepts Blocked for creation and later status updates", () => {
+  expect(
+    taskSchema.parse({ title: "Waiting for review", status: "BLOCKED" }).status,
+  ).toBe("BLOCKED");
+  expect(taskUpdateSchema.parse({ status: "BLOCKED" })).toEqual({
+    status: "BLOCKED",
+  });
 });
 it("rejects empty edits and client attempts to supply project or identity fields", () => {
   expect(taskUpdateSchema.safeParse({}).success).toBe(false);

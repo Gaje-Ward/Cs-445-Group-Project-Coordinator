@@ -26,6 +26,39 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+it("shows the Blocked state and lets a member resume the task", async () => {
+  const fetcher = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({ task: { ...task, status: "IN_PROGRESS" } }),
+  });
+  vi.stubGlobal("fetch", fetcher);
+  render(
+    <ProjectTasks
+      projectId="p1"
+      members={members}
+      tasks={[{ ...task, status: "BLOCKED", dueDate: "2026-11-21" }]}
+      canDelete={false}
+      today="2026-11-22"
+    />,
+  );
+  expect(screen.getByLabelText("Status for Draft report")).toHaveValue(
+    "BLOCKED",
+  );
+  expect(
+    screen.getByText("1 remaining; 0 in progress; 1 blocked"),
+  ).toBeVisible();
+  expect(screen.getByText("Overdue", { selector: "p" })).toBeVisible();
+  await userEvent
+    .setup()
+    .selectOptions(
+      screen.getByLabelText("Status for Draft report"),
+      "IN_PROGRESS",
+    );
+  expect(JSON.parse(fetcher.mock.calls[0][1].body)).toEqual({
+    status: "IN_PROGRESS",
+  });
+});
+
 it("marks only unfinished past-due work and filters the list without changing tasks", async () => {
   const fetcher = vi.fn();
   vi.stubGlobal("fetch", fetcher);

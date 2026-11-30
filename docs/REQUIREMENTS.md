@@ -60,7 +60,7 @@ This increment reuses the existing schema and needs no database migration. Email
 ## Task requirements — MVP-03
 
 - Current project members can create tasks with a required title of 2–160 characters. Descriptions are optional and limited to 4,000 characters. Due dates are optional real calendar dates, stored as PostgreSQL DATE. Empty optional fields become null.
-- Status is To do, In progress, or Done. New tasks default to To do. Members can reopen completed work, edit task details, change assignments, and clear optional fields. A status-only update preserves the other fields.
+- Status is Not started, In progress, Blocked, or Completed, matching the states in SRS REQ-8. New tasks default to Not started. Members can reopen completed work, edit task details, change assignments, and clear optional fields. A status-only update preserves the other fields. Blocked tasks are counted separately from not-started and in-progress work and remain eligible for overdue warnings.
 - Assignees must be current members of the same project. A database constraint enforces this even if assignment races with teammate removal. Removing a member clears their assignments without deleting the tasks.
 - Task reads and writes use the session identity and check project membership. A task ID from another project cannot be read through the project's list or changed through its endpoints. Former members lose access on subsequent requests.
 - Only project owners can delete tasks. The interface requires confirmation. Removing a task does not affect another project's data.
@@ -118,6 +118,10 @@ Each member may save one check-in per project per week, with required progress a
 Members can update only their own current-week report. Database uniqueness prevents duplicate submissions, and version checks reject conflicting edits. Current active membership is required for all requests, including administrators. History is paginated at 25 entries, while the caller's current entry remains available separately in the form.
 
 Reports survive membership removal and account deletion, with deleted authors displayed as “Former user.” Project deletion removes check-in content. Automated checks passed; local visual and keyboard review remain pending. See [Sprint 8](SPRINT_8.md).
+
+## SRS session policy decision
+
+The original SRS NFR-2 specifies logout after 30 minutes of inactivity. The project owner chose to keep the existing session behavior instead. Sessions last up to eight hours; no inactivity timeout is implemented. The SRS needs a revision to reflect this choice. Account disablement, password resets, and permanent deletion still invalidate affected sessions.
 
 ## MVP status
 

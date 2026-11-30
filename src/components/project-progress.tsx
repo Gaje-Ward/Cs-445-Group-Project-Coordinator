@@ -39,6 +39,7 @@ export function ProjectProgress({
         <p className="text-slate-600">
           {progress.remaining} remaining
           {!compact ? "; " + progress.inProgress + " in progress" : ""}
+          {progress.blocked > 0 ? "; " + progress.blocked + " blocked" : ""}
         </p>
         <p
           className={

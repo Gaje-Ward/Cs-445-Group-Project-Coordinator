@@ -85,6 +85,8 @@ The project HTTP flow now adds a teammate through the API instead of inserting t
 
 ## Task coverage
 
+Blocked is accepted in creation and editing, persisted through PostgreSQL, and available in both task forms and status controls. Progress checks keep blocked work separate from other unfinished states, include it in remaining/overdue totals, and clear those counts when work resumes or finishes. Production-server HTTP checks save Blocked, render its count, and resume the task.
+
 Task validation tests check text limits, calendar dates, optional fields, status values, and rejected identity/project fields. Task component tests cover creation and editing, clearing optional details, member controls, confirmation before owner deletion, pending feedback, and preserving entered work after failures.
 
 PostgreSQL task tests exercise collaborative editing, isolated project access, owner-only deletion, assignment constraints, and project cleanup. They also test simultaneous assignment and membership removal: the database either rejects the assignment or clears it when the member is removed. Cross-project assignments and incomplete assignment keys are rejected by database constraints, not just the API.

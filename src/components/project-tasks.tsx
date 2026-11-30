@@ -151,6 +151,11 @@ export function ProjectTasks({
               <h3 className="break-words text-lg font-semibold">
                 {task.title}
               </h3>
+              {task.status === "BLOCKED" && (
+                <p className="mt-2 text-sm font-semibold text-red-700">
+                  Blocked
+                </p>
+              )}
               {isTaskOverdue(task, today) && (
                 <p className="mt-2 text-sm font-semibold text-amber-800">
                   Overdue

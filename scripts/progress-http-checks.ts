@@ -37,6 +37,7 @@ export async function progressHttpChecks({
     remaining: 0,
     todo: 0,
     inProgress: 0,
+    blocked: 0,
     overdue: 0,
     percentComplete: 0,
   });
@@ -69,6 +70,7 @@ export async function progressHttpChecks({
       remaining: 3,
       todo: 2,
       inProgress: 1,
+      blocked: 0,
       overdue: 1,
       percentComplete: 25,
     };
@@ -180,6 +182,7 @@ export async function progressHttpChecks({
       remaining: 2,
       todo: 1,
       inProgress: 1,
+      blocked: 0,
       overdue: 0,
       percentComplete: 33,
     });

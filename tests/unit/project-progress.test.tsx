@@ -11,6 +11,29 @@ import { ProjectProgress } from "@/components/project-progress";
 const today = "2026-11-22";
 afterEach(() => cleanup());
 
+it("counts blocked tasks separately while keeping them unfinished and eligible for overdue warnings", () => {
+  const progress = summarizeTasks(
+    [
+      { status: "BLOCKED", dueDate: "2026-11-21" },
+      { status: "BLOCKED", dueDate: today },
+      { status: "DONE", dueDate: null },
+    ],
+    today,
+  );
+  expect(progress).toMatchObject({
+    total: 3,
+    completed: 1,
+    remaining: 2,
+    blocked: 2,
+    todo: 0,
+    inProgress: 0,
+    overdue: 1,
+    percentComplete: 33,
+  });
+  render(<ProjectProgress progress={progress} label="Completion" compact />);
+  expect(screen.getByText("2 remaining; 2 blocked")).toBeVisible();
+});
+
 it("keeps an empty project at zero without declaring it complete", () => {
   const progress = summarizeTasks([], today);
   expect(progress).toEqual({
@@ -19,6 +42,7 @@ it("keeps an empty project at zero without declaring it complete", () => {
     remaining: 0,
     todo: 0,
     inProgress: 0,
+    blocked: 0,
     overdue: 0,
     percentComplete: 0,
   });
@@ -54,6 +78,7 @@ it("counts only unfinished tasks with a due date before the shared calendar day 
     remaining: 5,
     todo: 3,
     inProgress: 2,
+    blocked: 0,
     overdue: 2,
     percentComplete: 17,
   });

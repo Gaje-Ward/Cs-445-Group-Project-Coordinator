@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { calendarDateSchema } from "./project-validation";
 
-export const taskStatuses = ["TODO", "IN_PROGRESS", "DONE"] as const;
+export const taskStatuses = ["TODO", "IN_PROGRESS", "BLOCKED", "DONE"] as const;
 const fields = {
   title: z
     .string()

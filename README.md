@@ -20,7 +20,7 @@ Sprint 1 authentication was verified on October 8, 2026. Sprint 2 adds project c
 
 Sprint 3 adds teammate management and tasks. Open a project to use its Tasks and Team sections. As the owner, enter a teammate's registered email address to add them. Members see the shared project on their dashboards; removing them revokes access on subsequent requests. The owner cannot be removed. See [the Sprint 3 notes](docs/SPRINT_3.md) for verification results and remaining work.
 
-Use Add task to enter a title and optional description, then choose an assignee and due date if needed. Any current member can edit tasks or move them between To do, In progress, and Done. Only the owner can delete tasks, with confirmation. Removing a teammate leaves their tasks in the project as unassigned work.
+Use Add task to enter a title and optional description, then choose an assignee and due date if needed. Any current member can edit tasks or change their status: Not started, In progress, Blocked, or Completed. Blocked tasks remain unfinished and still count as overdue when their due date has passed. Only the owner can delete tasks, with confirmation. Removing a teammate leaves their tasks in the project as unassigned work.
 
 Sprint 4 adds progress summaries to dashboard cards and project pages. Unfinished tasks with a past due date are marked overdue; use Overdue only to focus the task list. Work due today is not overdue. A past project deadline shows “Deadline passed.” See [the Sprint 4 notes](docs/SPRINT_4.md) for the rules and verification results.
 

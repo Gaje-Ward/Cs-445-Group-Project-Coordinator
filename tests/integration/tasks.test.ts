@@ -88,7 +88,7 @@ it("keeps partial edits from clearing fields and allows completing and reopening
     ...input,
     assigneeId: users[1].id,
   });
-  for (const status of ["IN_PROGRESS", "DONE", "TODO"]) {
+  for (const status of ["IN_PROGRESS", "BLOCKED", "DONE", "TODO"]) {
     const saved = await tasks.edit(users[1].id, id, task.id, { status });
     expect(saved).toMatchObject({
       status,

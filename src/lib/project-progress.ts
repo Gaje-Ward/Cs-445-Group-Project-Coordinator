@@ -10,6 +10,7 @@ export type ProjectProgressSummary = {
   remaining: number;
   todo: number;
   inProgress: number;
+  blocked: number;
   overdue: number;
   percentComplete: number;
 };
@@ -35,12 +36,14 @@ export function summarizeTasks(
     remaining: 0,
     todo: 0,
     inProgress: 0,
+    blocked: 0,
     overdue: 0,
     percentComplete: 0,
   };
   for (const task of tasks) {
     if (task.status === "DONE") summary.completed++;
     else if (task.status === "IN_PROGRESS") summary.inProgress++;
+    else if (task.status === "BLOCKED") summary.blocked++;
     else summary.todo++;
     if (isTaskOverdue(task, today)) summary.overdue++;
   }

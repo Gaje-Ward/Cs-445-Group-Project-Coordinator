@@ -60,6 +60,7 @@ model ProjectMember {
 enum TaskStatus {
   TODO
   IN_PROGRESS
+  BLOCKED
   DONE
 }
 

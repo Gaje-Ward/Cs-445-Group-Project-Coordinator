@@ -14,9 +14,10 @@ export type TaskView = {
 };
 export type TaskMember = { userId: string; name: string };
 export const taskStatusLabels: Record<Status, string> = {
-  TODO: "To do",
+  TODO: "Not started",
   IN_PROGRESS: "In progress",
-  DONE: "Done",
+  BLOCKED: "Blocked",
+  DONE: "Completed",
 };
 
 export function TaskForm({

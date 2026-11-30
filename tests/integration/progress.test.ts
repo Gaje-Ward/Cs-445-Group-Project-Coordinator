@@ -61,6 +61,7 @@ it("returns an explicit zero summary for an empty project without sending raw ta
     remaining: 0,
     todo: 0,
     inProgress: 0,
+    blocked: 0,
     overdue: 0,
     percentComplete: 0,
   });
@@ -93,6 +94,7 @@ it("uses all project tasks for owner and member summaries while excluding unrela
     remaining: 3,
     todo: 2,
     inProgress: 1,
+    blocked: 0,
     overdue: 1,
     percentComplete: 40,
   };
@@ -139,5 +141,38 @@ it("recalculates from saved work after status, date, and deletion changes", asyn
     total: 0,
     overdue: 0,
     percentComplete: 0,
+  });
+});
+
+it("keeps blocked work in remaining and overdue totals, then clears it when completed", async () => {
+  const id = await create();
+  await members.add(users[0].id, id, { email: users[1].email });
+  const task = await tasks.create(users[1].id, id, {
+    title: "Waiting on feedback",
+    status: "BLOCKED",
+    dueDate: "2026-11-21",
+  });
+  for (const viewer of [0, 1])
+    expect((await summary(viewer, id)).progress).toMatchObject({
+      total: 1,
+      remaining: 1,
+      blocked: 1,
+      todo: 0,
+      inProgress: 0,
+      overdue: 1,
+      percentComplete: 0,
+    });
+  await tasks.edit(users[1].id, id, task.id, { status: "IN_PROGRESS" });
+  expect((await summary(0, id)).progress).toMatchObject({
+    blocked: 0,
+    inProgress: 1,
+    remaining: 1,
+  });
+  await tasks.edit(users[1].id, id, task.id, { status: "DONE" });
+  expect((await summary(0, id)).progress).toMatchObject({
+    blocked: 0,
+    remaining: 0,
+    overdue: 0,
+    percentComplete: 100,
   });
 });

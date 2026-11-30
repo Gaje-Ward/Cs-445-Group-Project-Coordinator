@@ -122,6 +122,15 @@ export async function taskHttpChecks({
     (await write(taskPath, "PATCH", { status: "DONE" })).status,
     200,
   );
+  const blocked = await write(taskPath, "PATCH", { status: "BLOCKED" });
+  assert.equal(blocked.status, 200);
+  assert.equal((await blocked.json()).task.status, "BLOCKED");
+  const blockedPage = await (await request("/projects/" + projectId)).text();
+  assert.ok(
+    blockedPage.includes("Blocked") && blockedPage.includes("1 blocked"),
+  );
+  const resumed = await write(taskPath, "PATCH", { status: "IN_PROGRESS" });
+  assert.equal(resumed.status, 200);
   assert.equal(
     (
       await write(taskPath, "PATCH", {
